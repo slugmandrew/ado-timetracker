@@ -1,0 +1,23 @@
+{
+  "manifestVersion": 1,
+  "id": "ado-time-tracker",
+  "version": "0.1.0",
+  "name": "Time Tracker",
+  "description": "Fast, categorised time entry for Azure DevOps work items.",
+  "publisher": "replace-with-your-publisher-id",
+  "categories": ["Azure Boards"],
+  "targets": [{ "id": "Microsoft.VisualStudio.Services" }],
+  "icons": { "default": "dist/icon.svg" },
+  "files": [{ "path": "dist", "addressable": true }],
+  "contributions": [
+    {
+      "id": "work-item-time-page",
+      "type": "ms.vss-work-web.work-item-form-page",
+      "targets": ["ms.vss-work-web.work-item-form"],
+      "properties": {
+        "name": "Time",
+        "uri": "dist/index.html"
+      }
+    }
+  ]
+}
