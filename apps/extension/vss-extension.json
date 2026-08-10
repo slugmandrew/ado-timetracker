@@ -7,7 +7,7 @@
   "publisher": "replace-with-your-publisher-id",
   "categories": ["Azure Boards"],
   "targets": [{ "id": "Microsoft.VisualStudio.Services" }],
-  "icons": { "default": "dist/icon.svg" },
+  "icons": { "default": "dist/icon.png" },
   "files": [{ "path": "dist", "addressable": true }],
   "contributions": [
     {
