@@ -21,6 +21,8 @@ corepack pnpm build
 
 Backend configuration, migrations, installation provisioning, and tenant-boundary details are in [docs/authenticated-persistence.md](docs/authenticated-persistence.md). The real private-install validation procedure is in [docs/app-token-auth-experiment.md](docs/app-token-auth-experiment.md).
 
+The exploratory self-hosted deployment procedure is in [docs/hosting-on-exedev.md](docs/hosting-on-exedev.md). It runs the API and PostgreSQL with Docker Compose and exposes only the API through exe.dev's HTTPS proxy.
+
 The extension uses Vite's local HTTPS server because Azure DevOps embeds contributions in a secure iframe:
 
 ```bash
