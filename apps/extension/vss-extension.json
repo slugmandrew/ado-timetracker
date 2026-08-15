@@ -1,10 +1,10 @@
 {
   "manifestVersion": 1,
-  "id": "ado-time-tracker",
+  "id": "baby-slug-time-tracker",
   "version": "0.2.0",
-  "name": "Time Tracker",
+  "name": "Baby Slug Time Tracker",
   "description": "Fast, categorised time entry for Azure DevOps work items.",
-  "publisher": "replace-with-your-publisher-id",
+  "publisher": "baby-slug-software",
   "categories": ["Azure Boards"],
   "targets": [{ "id": "Microsoft.VisualStudio.Services" }],
   "icons": { "default": "dist/icon.png" },
