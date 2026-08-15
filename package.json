@@ -1,11 +1,15 @@
 {
-  "name": "ado-timetracker",
+  "name": "baby-slug-time-tracker",
   "private": true,
   "version": "0.1.0",
   "packageManager": "pnpm@11.21.0",
   "scripts": {
     "build": "corepack pnpm --recursive build",
-    "dev": "corepack pnpm --filter @ado-time/extension dev",
+    "dev": "corepack pnpm --parallel --filter @ado-time/api --filter @ado-time/extension dev",
+    "dev:api": "corepack pnpm --filter @ado-time/api dev",
+    "dev:extension": "corepack pnpm --filter @ado-time/extension dev",
+    "db:migrate": "corepack pnpm --filter @ado-time/api migrate",
+    "inspect:app-token": "corepack pnpm --filter @ado-time/api inspect-token",
     "lint": "eslint .",
     "test": "corepack pnpm --recursive test",
     "typecheck": "corepack pnpm --recursive typecheck",

@@ -27,11 +27,22 @@ input:focus, select:focus { border-color: var(--communication-background, #0078d
 .actions { display: flex; align-items: center; gap: 12px; grid-column: 1 / -1; }
 button { min-height: 32px; padding: 5px 16px; border: 0; border-radius: 2px; color: #fff; background: var(--communication-background, #0078d4); font: inherit; font-weight: 600; cursor: pointer; }
 button:hover { background: var(--communication-shade-10, #106ebe); }
+button:disabled { cursor: default; opacity: .6; }
+.error-text { color: var(--status-error-text, #a4262c) !important; }
+.success { color: var(--status-success-text, #107c10) !important; }
 .diagnostics { margin-top: 32px; border-top: 1px solid var(--palette-neutral-10, #eaeaea); padding-top: 16px; color: var(--text-secondary-color, #616161); font-size: 12px; }
 .diagnostics summary { cursor: pointer; }
 dl { display: grid; grid-template-columns: 100px 1fr; gap: 6px 12px; }
 dt { font-weight: 600; } dd { margin: 0; overflow-wrap: anywhere; }
 .error p { color: var(--status-error-text, #a4262c); }
+.timesheet-toolbar { display: flex; align-items: end; justify-content: space-between; gap: 24px; margin-bottom: 20px; }
+.timesheet-toolbar label { width: 170px; }
+.timesheet-toolbar strong { padding-bottom: 7px; font-size: 14px; }
+.empty { padding: 24px; color: var(--text-secondary-color, #616161); background: var(--palette-neutral-2, #fafafa); }
+table { width: 100%; border-collapse: collapse; font-size: 13px; }
+th, td { padding: 10px 12px; border-bottom: 1px solid var(--palette-neutral-10, #eaeaea); text-align: left; vertical-align: top; }
+th { color: var(--text-secondary-color, #616161); font-weight: 600; }
+th:last-child, td:last-child { text-align: right; white-space: nowrap; }
 
 @media (max-width: 640px) {
   .page { padding: 18px; }

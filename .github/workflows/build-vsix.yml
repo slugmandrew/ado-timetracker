@@ -1,0 +1,85 @@
+name: Build VSIX
+
+on:
+  workflow_dispatch:
+  pull_request:
+  push:
+    branches: [master]
+
+permissions:
+  contents: read
+
+jobs:
+  build-vsix:
+    runs-on: ubuntu-latest
+    env:
+      MARKETPLACE_PUBLISHER_ID: ${{ vars.ADO_MARKETPLACE_PUBLISHER_ID }}
+      VITE_API_URL: ${{ vars.ADO_TIME_API_URL }}
+
+    steps:
+      - name: Check out source
+        uses: actions/checkout@v4
+
+      - name: Install pnpm
+        uses: pnpm/action-setup@v4
+        with:
+          version: 11.21.0
+          run_install: false
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: pnpm
+
+      - name: Check packaging configuration
+        shell: bash
+        run: |
+          if [[ -z "$MARKETPLACE_PUBLISHER_ID" ]]; then
+            echo "Set the ADO_MARKETPLACE_PUBLISHER_ID repository variable."
+            exit 1
+          fi
+          if [[ ! "$VITE_API_URL" =~ ^https:// ]]; then
+            echo "Set ADO_TIME_API_URL to the deployed HTTPS API origin."
+            exit 1
+          fi
+
+      - name: Choose unique extension version
+        shell: bash
+        run: |
+          BASE_VERSION="$(node -p "require('./apps/extension/vss-extension.json').version.split('.').slice(0, 2).join('.')")"
+          if [[ ! "$BASE_VERSION" =~ ^[0-9]+\.[0-9]+$ ]]; then
+            echo "The checked-in extension version must contain numeric major and minor components."
+            exit 1
+          fi
+          echo "EXTENSION_VERSION=$BASE_VERSION.$GITHUB_RUN_NUMBER" >> "$GITHUB_ENV"
+
+      - name: Install dependencies
+        run: pnpm install --frozen-lockfile
+
+      - name: Run checks
+        run: |
+          pnpm lint
+          pnpm typecheck
+          pnpm test
+
+      - name: Build extension
+        run: pnpm --filter @ado-time/extension build
+
+      - name: Package uniquely versioned VSIX
+        working-directory: apps/extension
+        run: >-
+          pnpm exec tfx extension create
+          --manifest-globs vss-extension.json
+          --publisher "$MARKETPLACE_PUBLISHER_ID"
+          --override "{\"version\":\"$EXTENSION_VERSION\"}"
+          --output-path "$GITHUB_WORKSPACE/artifacts"
+          --no-prompt
+
+      - name: Upload VSIX artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: ado-time-tracker-vsix-${{ env.EXTENSION_VERSION }}
+          path: artifacts/*.vsix
+          if-no-files-found: error
+          retention-days: 30
