@@ -1,7 +1,7 @@
 {
   "manifestVersion": 1,
   "id": "ado-time-tracker",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "name": "Time Tracker",
   "description": "Fast, categorised time entry for Azure DevOps work items.",
   "publisher": "replace-with-your-publisher-id",
@@ -17,6 +17,22 @@
       "properties": {
         "name": "Time",
         "uri": "dist/index.html"
+      }
+    },
+    {
+      "id": "time-tracking-hub-group",
+      "type": "ms.vss-web.hub-group",
+      "targets": ["ms.vss-web.project-hub-groups-collection"],
+      "properties": { "name": "Time tracking", "order": 100 }
+    },
+    {
+      "id": "timesheet-hub",
+      "type": "ms.vss-web.hub",
+      "targets": [".time-tracking-hub-group"],
+      "properties": {
+        "name": "Timesheet",
+        "order": 10,
+        "uri": "dist/index.html?view=timesheet"
       }
     }
   ]

@@ -3,4 +3,5 @@ dist/
 .env
 *.vsix
 coverage/
+*.tsbuildinfo
 .DS_Store
